@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define MAX 10   /* ALTERADO: era 100, o enunciado fixa 10 elementos */
+#define MAX 10   
 #include "pilha.h"
 
 struct Pilha {
@@ -55,7 +55,7 @@ int peek_pilha(const Pilha *pilha, int *valor) {
     return 1;
 }
 
-/* ALTERADO: adicionadas as quebras de linha (\n) */
+
 void imprimir_pilha(const Pilha *pilha) {
 
     if (pilha == NULL || empty_pilha(pilha)) {
@@ -81,7 +81,7 @@ int tamanho_pilha(const Pilha *pilha) {
     return pilha->peek + 1;
 }
 
-/* NOVO: expoe o MAX, ja que a struct e opaca */
+
 int capacidade_pilha(const Pilha *pilha) {
 
     if (pilha == NULL) {
@@ -117,37 +117,36 @@ int push_pilha(Pilha *pilha, int valor) {
     return 1;
 }
 
-/* NOVO: transfere todos os elementos de origem para destino,
- * preservando a ordem, usando uma pilha auxiliar. */
+
 int transferirPilha(Pilha *origem, Pilha *destino) {
 
     int valor;
 
-    /* 1) Validacoes (nada e alterado se falhar aqui) */
+    
     if (origem == NULL || destino == NULL || origem == destino) {
         return 0;
     }
 
-    /* 2) Verifica a capacidade ANTES de mexer em qualquer pilha */
+    
     int livre = capacidade_pilha(destino) - tamanho_pilha(destino);
 
     if (tamanho_pilha(origem) > livre) {
         return 0;
     }
 
-    /* 3) Cria a auxiliar; se falhar, ainda nao alteramos nada */
+    
     Pilha *aux = criar_pilha();
 
     if (aux == NULL) {
         return -1;
     }
 
-    /* 4) origem -> aux (inverte a ordem) */
+    
     while (pop_pilha(origem, &valor)) {
         push_pilha(aux, valor);
     }
 
-    /* 5) aux -> destino (inverte de novo: ordem original restaurada) */
+    
     while (pop_pilha(aux, &valor)) {
         push_pilha(destino, valor);
     }
