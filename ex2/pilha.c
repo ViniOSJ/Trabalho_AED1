@@ -2,14 +2,13 @@
 #include <stdlib.h>
 #include "pilha.h"
 
-/* (a) No da pilha: valor da tarefa + ponteiro para o proximo no */
+
 typedef struct No {
     int valor;
     struct No *prox;
 } No;
 
-/* A pilha guarda apenas o ponteiro para o topo.
- * Nao ha campo "tamanho": ele e calculado percorrendo a lista. */
+
 struct Pilha {
     No *topo;
 };
@@ -27,7 +26,7 @@ Pilha* criar_pilha(void) {
     return pilha;
 }
 
-/* Libera TODOS os nos e depois a propria pilha */
+
 void destruir_pilha(Pilha **pilha) {
 
     if (pilha == NULL || *pilha == NULL) {
@@ -79,8 +78,7 @@ void imprimir_pilha(const Pilha *pilha) {
     printf("--------------------------------\n");
 }
 
-/* (d) Conta os nos com um ponteiro LOCAL: sem variavel global e sem
- * alterar a estrutura (pilha e const, e nada e modificado). */
+
 int tamanho_pilha(const Pilha *pilha) {
 
     if (pilha == NULL) {
@@ -96,7 +94,7 @@ int tamanho_pilha(const Pilha *pilha) {
     return quantidade;
 }
 
-/* (b) push no topo; verifica o malloc */
+
 int push_pilha(Pilha *pilha, int valor) {
 
     if (pilha == NULL || valor <= 0) {
@@ -116,7 +114,7 @@ int push_pilha(Pilha *pilha, int valor) {
     return 1;
 }
 
-/* (b) pop no topo; libera o no removido */
+
 int pop_pilha(Pilha *pilha, int *valor) {
 
     if (pilha == NULL || empty_pilha(pilha) || valor == NULL) {
@@ -133,11 +131,7 @@ int pop_pilha(Pilha *pilha, int *valor) {
     return 1;
 }
 
-/* (c) Remove todas as ocorrencias de "valor", em qualquer posicao.
- * "atual" e um ponteiro para o ponteiro que aponta para o no examinado
- * (comeca em &topo). Assim remover o topo e remover um no do meio sao
- * o mesmo caso: basta fazer *atual = no->prox. A ordem relativa dos
- * demais nos nao muda porque so religamos os vizinhos. */
+
 int removerOcorrencias(Pilha *pilha, int valor) {
 
     if (pilha == NULL) {
@@ -151,11 +145,11 @@ int removerOcorrencias(Pilha *pilha, int valor) {
 
         if ((*atual)->valor == valor) {
             No *removido = *atual;
-            *atual = removido->prox;   /* religa; NAO avanca "atual" */
+            *atual = removido->prox;   
             free(removido);
             removidos++;
         } else {
-            atual = &(*atual)->prox;   /* so avanca quando nao removeu */
+            atual = &(*atual)->prox;   
         }
     }
 
