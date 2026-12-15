@@ -1,7 +1,7 @@
 #ifndef PILHA_H
 #define PILHA_H
 
-/* Pilha dinamica (lista encadeada): cada tarefa e um inteiro positivo. */
+
 typedef struct Pilha Pilha;
 
 // Criar e destruir
@@ -14,11 +14,8 @@ int tamanho_pilha(const Pilha *pilha);
 int peek_pilha(const Pilha *pilha, int *valor);
 
 // Inserir e remover
-// push_pilha: 1 = sucesso
-//             0 = pilha NULL ou valor invalido (<= 0)
-//            -1 = falha de alocacao (pilha nao alterada)
+
 int push_pilha(Pilha *pilha, int valor);
-// pop_pilha: 1 = sucesso, 0 = pilha vazia ou argumento invalido
 int pop_pilha(Pilha *pilha, int *valor);
 
 // Remove TODAS as ocorrencias de valor, mantendo a ordem dos demais.
