@@ -4,7 +4,7 @@
 int main(void) {
 
     Pilha *pilha = criar_pilha();
-    Pilha *destino = criar_pilha();   /* NOVO: segunda pilha */
+    Pilha *destino = criar_pilha();   
 
     if (pilha == NULL || destino == NULL) {
         printf("Erro ao criar a pilha!\n");
@@ -26,9 +26,9 @@ int main(void) {
         printf("5 - Verificar tamanho\n");
         printf("6 - Verificar se esta vazia\n");
         printf("7 - Verificar se esta cheia\n");
-        printf("8 - Transferir pilha para a pilha de destino\n");   /* NOVO */
-        printf("9 - Empilhar na pilha de destino\n");               /* NOVO */
-        printf("10 - Imprimir pilha de destino\n");                 /* NOVO */
+        printf("8 - Transferir pilha para a pilha de destino\n");   
+        printf("9 - Empilhar na pilha de destino\n");               
+        printf("10 - Imprimir pilha de destino\n");                 
         printf("0 - Sair\n");
         printf("================================\n");
 
@@ -112,7 +112,7 @@ int main(void) {
 
                 break;
 
-            case 8: {   /* NOVO */
+            case 8: {   
 
                 int r = transferirPilha(pilha, destino);
 
@@ -129,7 +129,7 @@ int main(void) {
                 break;
             }
 
-            case 9:   /* NOVO */
+            case 9:   
 
                 printf("Digite o valor: ");
 
@@ -147,7 +147,7 @@ int main(void) {
 
                 break;
 
-            case 10:   /* NOVO */
+            case 10:   
 
                 imprimir_pilha(destino);
 
